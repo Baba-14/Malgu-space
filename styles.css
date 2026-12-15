@@ -305,7 +305,7 @@ h3 { font-size: 21px; line-height: 1.2; font-weight: 600; letter-spacing: -.025e
 .founder-initials { font-size: clamp(80px, 12vw, 160px); font-weight: 700; letter-spacing: -.05em; color: rgba(255,255,255,.9); }
 .founder-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
 .founder-role { margin-top: -6px; color: var(--ink-3); font-size: 17px; font-weight: 500; }
-.founder-quote { margin: 8px 0 0; padding-left: 20px; border-left: 3px solid var(--lime); font-size: clamp(20px, 2vw, 24px); font-weight: 500; letter-spacing: -.02em; line-height: 1.35; }
+.founder-bio { max-width: 52ch; color: var(--ink-2); font-size: 16px; line-height: 1.6; }
 .values { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; margin-top: 8px; }
 .value { display: flex; flex-direction: column; gap: 8px; padding: 22px; border-radius: var(--r); background: var(--surface); box-shadow: var(--shadow); }
 .value .chip { margin-bottom: 6px; }
@@ -335,6 +335,17 @@ h3 { font-size: 21px; line-height: 1.2; font-weight: 600; letter-spacing: -.025e
 .plus .icon { width: 16px; height: 16px; stroke-width: 2.2; }
 .faq details[open] .plus { transform: rotate(45deg); background: var(--lime); color: var(--forest-950); }
 .faq details p { padding: 0 48px 24px 0; color: var(--ink-2); animation: fade .35s var(--ease); }
+
+/* ============ Contact ============ */
+.contact-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.contact-card { display: flex; flex-direction: column; gap: 6px; height: 100%; min-height: 210px; padding: 24px; border-radius: var(--r); background: var(--surface); box-shadow: var(--shadow); transition: transform .4s var(--ease), box-shadow .4s var(--ease); }
+.contact-card:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(3,40,58,.1); }
+.contact-card .chip { margin-bottom: auto; background: var(--tint); color: var(--tint-ink); }
+.contact-card h3 { margin-top: 28px; font-size: 20px; }
+.contact-card small { color: var(--ink-3); font-size: 15px; overflow-wrap: anywhere; }
+.contact-card-hot { background: var(--grad-lime); color: var(--forest-950); box-shadow: 0 14px 34px rgba(255,107,26,.3); }
+.contact-card-hot .chip { background: rgba(255,255,255,.7); color: var(--forest-950); }
+.contact-card-hot small { color: rgba(2,28,42,.72); }
 
 /* ============ Register page (survey) ============ */
 .price-soon { font-size: 34px; letter-spacing: -.035em; }
@@ -443,6 +454,7 @@ h3 { font-size: 21px; line-height: 1.2; font-weight: 600; letter-spacing: -.025e
   .perks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .fixes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .who { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .contact-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 32px; }
   .bento { grid-template-columns: 1fr 1fr; }
   .bento .tile:last-child { display: none; }
@@ -497,6 +509,8 @@ h3 { font-size: 21px; line-height: 1.2; font-weight: 600; letter-spacing: -.025e
   .faq summary { font-size: 17px; padding: 20px 0; }
   .wa-float { width: 52px; height: 52px; }
   .values { grid-template-columns: 1fr; }
+  .contact-cards { gap: 10px; }
+  .contact-card { min-height: 170px; padding: 18px; }
   .stats dd { font-size: 32px; }
   .form-first .visit-media { order: 0; min-height: 300px; }
   .info-actions .btn { flex: 1; }

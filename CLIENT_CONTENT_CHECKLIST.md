@@ -24,7 +24,7 @@ The website is built and uses your real prices, contact details and copy. The it
 - [ ] **Meeting room price.** It's currently shown as "coming soon".
 - [ ] **Opening hours**: Monday to Sunday, 8am to 8pm.
 - [ ] **Founder's name on the About page** (Latifatu Mohammed): is it OK to show it publicly?
-- [x] **Founder's photo**: added. Still optional: a one- or two-sentence quote in Latifatu's own words, and her title (Founder, or Founder & CEO).
+- [x] **Founder's photo, title and bio**: added.
 - [ ] **Student or NGO discount**: do you want to offer one? The business plan recommends it.
 
 ## 3. Links
