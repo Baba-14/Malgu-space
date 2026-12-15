@@ -1,6 +1,6 @@
 # Connect the registration form to a Google Sheet
 
-Each time someone registers on the website, a new row is added to the sheet. WhatsApp still opens afterwards, as it does now.
+Each time someone registers on the website, a new row is added to the sheet. The visitor sees a thank-you message and stays on the page. If the sheet can't be reached, they are offered WhatsApp instead.
 
 1. Open the Google Sheet you want to use.
 2. Go to **Extensions → Apps Script**.

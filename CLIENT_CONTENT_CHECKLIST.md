@@ -16,14 +16,15 @@ The website is built and uses your real prices, contact details and copy. The it
 - [ ] **Exact location**: a Google Maps pin, or an address with a landmark. The map and the "Get directions" button currently only point to Tamale.
 - [ ] **Opening status**: is Malgu open now? If not, what's the expected opening date?
 - [ ] **Early-member offer**: what do people get for registering early? For example "first week free" or "20% off the first month".
-- [ ] **Google Sheet for registrations**: follow `google-sheet/SETUP.md`, then send us the web app link.
+- [x] **Google Sheet for registrations**: connected.
 
 ## 2. Please confirm
 
-- [ ] **Prices**: GH₵30 an hour, GH₵50 a day, GH₵950 a month. Note that the business plan says GH₵20 an hour.
-- [ ] **Meeting room price.** It's currently shown as "to be confirmed".
+- [ ] **Prices**: hidden for now and shown as "Coming soon". When you're ready, send the hourly, daily and monthly prices. (Earlier figures: GH₵30 an hour, GH₵50 a day, GH₵950 a month; the business plan says GH₵20 an hour.)
+- [ ] **Meeting room price.** It's currently shown as "coming soon".
 - [ ] **Opening hours**: Monday to Sunday, 8am to 8pm.
 - [ ] **Founder's name on the About page** (Latifatu Mohammed): is it OK to show it publicly?
+- [x] **Founder's photo**: added. Still optional: a one- or two-sentence quote in Latifatu's own words, and her title (Founder, or Founder & CEO).
 - [ ] **Student or NGO discount**: do you want to offer one? The business plan recommends it.
 
 ## 3. Links

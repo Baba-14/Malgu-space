@@ -1,8 +1,8 @@
 // Malgu Co-working Space — small, dependency-free interactions.
-const WHATSAPP = '233543212835'; // registrations are sent to this WhatsApp number
-// Google Sheet: paste the Apps Script web-app URL here (see google-sheet/SETUP.md).
-// When set, every registration is saved to the sheet before WhatsApp opens.
-const SHEET_ENDPOINT = '';
+const WHATSAPP = '233543212835'; // backup channel if the sheet can't be reached
+// Google Sheet: the Apps Script web-app URL (see google-sheet/SETUP.md).
+// Registrations are saved here and the visitor stays on the page.
+const SHEET_ENDPOINT = 'https://script.google.com/macros/s/AKfycbySUo-qTs6WgN3uuREwdCkuxu3Ke4U9WGsQQONynNHRJtgZMnyJ50Ry0KyISZltPc22/exec';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -11,15 +11,17 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Nav: dark glass over the hero, light glass over the page
 const nav = $('#nav');
 const hero = $('.hero-card');
-const onScroll = () => {
-  nav.classList.toggle('scrolled', scrollY > 12);
-  nav.classList.toggle('light', scrollY > hero.offsetHeight - 80);
-};
-addEventListener('scroll', onScroll, { passive: true });
-onScroll();
+if (nav && hero) {
+  const onScroll = () => {
+    nav.classList.toggle('scrolled', scrollY > 12);
+    nav.classList.toggle('light', scrollY > hero.offsetHeight - 80);
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+}
 
 // Hero: gentle parallax on the photo, copy fades as you scroll away
-if (!reduced) {
+if (hero && !reduced) {
   const heroImg = $('.hero-img');
   const heroFade = [$('.hero-copy'), $('.hero-pills')].filter(Boolean);
   let ticking = false;
@@ -35,15 +37,17 @@ if (!reduced) {
 // Mobile menu sheet
 const toggle = $('#navToggle');
 const sheet = $('#sheet');
-const setMenu = (open) => {
-  sheet.hidden = !open;
-  toggle.setAttribute('aria-expanded', open);
-  toggle.querySelector('use').setAttribute('href', open ? '#i-x' : '#i-menu');
-  document.body.classList.toggle('locked', open);
-};
-toggle.addEventListener('click', () => setMenu(sheet.hidden));
-sheet.addEventListener('click', (e) => { if (e.target === sheet || e.target.closest('a')) setMenu(false); });
-addEventListener('keydown', (e) => { if (e.key === 'Escape' && !sheet.hidden) setMenu(false); });
+if (toggle && sheet) {
+  const setMenu = (open) => {
+    sheet.hidden = !open;
+    toggle.setAttribute('aria-expanded', open);
+    toggle.querySelector('use').setAttribute('href', open ? '#i-x' : '#i-menu');
+    document.body.classList.toggle('locked', open);
+  };
+  toggle.addEventListener('click', () => setMenu(sheet.hidden));
+  sheet.addEventListener('click', (e) => { if (e.target === sheet || e.target.closest('a')) setMenu(false); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !sheet.hidden) setMenu(false); });
+}
 
 // Reveal on scroll
 const io = new IntersectionObserver((entries) => {
@@ -72,56 +76,111 @@ const spy = new IntersectionObserver((entries) => {
 sectionLinks.forEach((a) => spy.observe($(a.hash)));
 mark();
 
-// Toast
-const toast = $('#toast');
-const showToast = (msg) => {
-  toast.textContent = msg;
-  toast.classList.add('show');
-  clearTimeout(showToast.t);
-  showToast.t = setTimeout(() => toast.classList.remove('show'), 3600);
-};
-
-// Registration form (register page) → WhatsApp message
+// Register page: a four-step survey → Google Sheet, WhatsApp as backup
 const form = $('#registerForm');
 if (form) {
-  // register.html?package=Daily preselects the package
-  const pkg = new URLSearchParams(location.search).get('package');
-  const radio = pkg && form.querySelector(`input[name="package"][value="${CSS.escape(pkg)}"]`);
-  if (radio) radio.checked = true;
+  const params = new URLSearchParams(location.search);
+  // Links like register.html?package=Daily or ?space=Desk preselect an answer
+  params.forEach((v, k) => {
+    const input = form.querySelector(`input[name="${CSS.escape(k)}"][value="${CSS.escape(v)}"]`);
+    if (input) input.checked = true;
+  });
 
+  const steps = $$('.step', form);
   const err = $('#formError');
+  const done = $('#formDone');
+  const submit = $('#formSubmit');
+  const label = submit.querySelector('span');
+  const back = $('#formBack');
+  const fill = $('#progressFill');
+  const stepText = $('#progressText');
+  let current = 0;
+
   const fail = (msg, field) => {
     err.textContent = msg;
     err.hidden = false;
     if (field) { field.setAttribute('aria-invalid', 'true'); field.focus(); }
   };
+  const show = (i, dir = 1) => {
+    steps[current].hidden = true;
+    current = i;
+    const step = steps[current];
+    step.classList.toggle('back', dir < 0);
+    step.hidden = false;
+    err.hidden = true;
+    back.hidden = current === 0;
+    const last = current === steps.length - 1;
+    label.textContent = last ? 'Claim my early offer' : 'Continue';
+    fill.style.width = `${((current + 1) / steps.length) * 100}%`;
+    stepText.textContent = `Step ${current + 1} of ${steps.length}`;
+    step.querySelector('legend').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+  };
+  const busy = (on) => {
+    submit.setAttribute('aria-busy', on);
+    submit.disabled = on;
+    label.textContent = on ? 'Sending…' : 'Claim my early offer';
+  };
+  // Where the visitor came from, for the sheet: ?ref=… or ?utm_source=…, else the referring site
+  const source = () => {
+    const tag = params.get('ref') || params.get('utm_source');
+    if (tag) return tag;
+    try {
+      const ref = document.referrer && new URL(document.referrer);
+      return ref ? (ref.host === location.host ? `Website: ${ref.pathname.split('/').pop() || 'home'}` : ref.host) : 'Direct';
+    } catch { return 'Direct'; }
+  };
+  const answers = () => {
+    const d = new FormData(form);
+    const all = (k) => d.getAll(k).join(', ');
+    return [
+      ['Name', d.get('name')], ['Phone', d.get('phone')], ['Email', d.get('email')],
+      ['I am a', d.get('category')], ['How often', d.get('frequency')],
+      ['Spaces needed', all('space')], ['Must-haves', all('musthave')], ['Biggest challenge', d.get('challenge')],
+      ['Package', d.get('package')], ['Budget per day', d.get('budget')], ['When to start', d.get('start')],
+      ['Malgu updates', d.get('consent') ? 'Yes' : 'No'], ['Source', source()],
+    ].filter(([, v]) => v && v.trim());
+  };
+  const whatsappUrl = (rows) => {
+    const text = ["Hi Malgu! I'd like to register my interest.", '', ...rows.filter(([k]) => k !== 'Source').map(([k, v]) => `${k}: ${v.trim()}`)].join('\n');
+    return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
+  };
+
   form.addEventListener('input', (e) => e.target.removeAttribute('aria-invalid'));
-  form.addEventListener('submit', (e) => {
+  back.addEventListener('click', () => show(current - 1, -1));
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (current === 0 && !form.elements.category.value) return fail('Pick the one that fits you best.');
+    if (current < steps.length - 1) return show(current + 1);
+
     const { name, email, phone } = form.elements;
     if (!name.value.trim()) return fail('Add your full name.', name);
-    if (!email.value.trim() && !phone.value.trim()) return fail('Add an email or phone number.', email);
+    if (!phone.value.trim() && !email.value.trim()) return fail('Add your WhatsApp number so we can reach you.', phone);
+    if (phone.value && phone.value.replace(/\D/g, '').length < 9) return fail('Check your WhatsApp number.', phone);
     if (email.value && !email.checkValidity()) return fail('Check your email address.', email);
-    if (phone.value && phone.value.replace(/\D/g, '').length < 9) return fail('Check your phone number.', phone);
     err.hidden = true;
 
-    const d = Object.fromEntries(new FormData(form));
-    const rows = [
-      ['Name', d.name], ['Email', d.email], ['Phone', d.phone], ['I am a', d.category],
-      ['How often', d.frequency], ['Package', d.package], ['Biggest challenge', d.challenge],
-      ['Malgu updates', d.consent ? 'Yes' : 'No'],
-    ].filter(([, v]) => v);
-    if (SHEET_ENDPOINT) {
-      // Fire-and-forget: keepalive lets it finish even if the page loses focus to WhatsApp
-      fetch(SHEET_ENDPOINT, { method: 'POST', mode: 'no-cors', keepalive: true, body: new URLSearchParams(Object.fromEntries(rows)) })
-        .catch(() => {});
+    const rows = answers();
+    busy(true);
+    try {
+      const body = new URLSearchParams(Object.fromEntries(rows));
+      if (form.elements.website.value) body.set('website', form.elements.website.value);
+      const res = await fetch(SHEET_ENDPOINT, { method: 'POST', body });
+      if (!res.ok || (await res.text()).trim() !== 'ok') throw new Error('not saved');
+      const share = `I just got early access to Malgu, a new co-working space in Tamale. Register here: ${location.origin}${location.pathname}?ref=friend`;
+      $('#shareLink').href = `https://wa.me/?text=${encodeURIComponent(share)}`;
+      form.hidden = true;
+      done.hidden = false;
+      done.focus();
+      done.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+    } catch {
+      err.innerHTML = 'We couldn’t send that. Check your connection and try again, or <a target="_blank" rel="noopener">register on WhatsApp</a>.';
+      err.querySelector('a').href = whatsappUrl(rows);
+      err.hidden = false;
+    } finally {
+      busy(false);
     }
-    const text = ["Hi Malgu! I'd like to register my interest.", '', ...rows.map(([k, v]) => `${k}: ${v.trim()}`)].join('\n');
-    const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
-    const win = window.open(url, '_blank');
-    if (win) win.opener = null; else location.href = url;
-    showToast('Opening WhatsApp… tap send to finish.');
   });
 }
 
-$('#year').textContent = new Date().getFullYear();
+const year = $('#year');
+if (year) year.textContent = new Date().getFullYear();

@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#021c2a">
-  <title>About &amp; Register · Malgu Co-working Space</title>
-  <meta name="description" content="Meet Malgu, Tamale's new co-working space, and register your interest for an early-member offer.">
+  <title>Get early access · Malgu Co-working Space</title>
+  <meta name="description" content="Malgu is opening soon in Tamale. Register your interest in one minute and get an early-member offer.">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <!-- Link previews (WhatsApp, Facebook, LinkedIn). TODO: once the site has a domain, make og:image and og:url full addresses, e.g. https://yourdomain.com/assets/og.jpg -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Malgu Co-working Space">
-  <meta property="og:title" content="About Malgu · Book your seat">
-  <meta property="og:description" content="Meet Malgu, Tamale's new co-working space, and register for an early-member offer.">
+  <meta property="og:title" content="Get early access to Malgu">
+  <meta property="og:description" content="A new co-working space in Tamale. Register in one minute and get an early-member offer.">
   <meta property="og:image" content="assets/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -24,7 +24,7 @@
   <script>document.documentElement.classList.add('js')</script>
   <script src="script.js" defer></script>
 </head>
-<body data-page="about">
+<body data-page="join" class="join-page">
   <svg class="sprite" aria-hidden="true">
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
     <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
@@ -43,6 +43,8 @@
     <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></symbol>
     <symbol id="i-handshake" viewBox="0 0 24 24"><path d="m11 17 2 2a1.4 1.4 0 0 0 2-2M14 14l2.5 2.5a1.4 1.4 0 0 0 2-2L15 11M3 13l4-4 3 1 3-3 6 6-2 2M7 9 3 13l5 5 1.5-1.5"/></symbol>
     <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.2"/></symbol>
+    <symbol id="i-door" viewBox="0 0 24 24"><path d="M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17M3 21h18"/><circle cx="15" cy="12" r=".8"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 1.6 4.6L18 9l-4.4 1.4L12 15l-1.6-4.6L6 9l4.4-1.4Z"/><path d="m18.5 14.5.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8Z"/></symbol>
     <symbol id="i-desk" viewBox="0 0 24 24"><path d="M3 9h18M5 9v11M19 9v11M9 9v5h6V9"/><rect x="8" y="3" width="8" height="6" rx="1"/></symbol>
     <symbol id="i-screen" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
     <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></symbol>
@@ -62,222 +64,150 @@
     <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
   </svg>
 
-  <!-- Navigation -->
-  <header class="nav" id="nav">
-    <div class="nav-inner">
-      <a class="brand" href="index.html" aria-label="Malgu Co-working Space home"><img class="logo-white" src="assets/logo-white.svg" alt="Malgu Co-working Space" width="145" height="36"><img class="logo-color" src="assets/logo.svg" alt="" width="145" height="36"></a>
-      <nav class="nav-links" aria-label="Main">
-        <a href="index.html" data-page="home">Home</a>
-        <a href="register.html#about" data-page="about">About</a>
-        <a href="index.html#services">Services</a>
-        <a href="index.html#pricing">Pricing</a>
-      </nav>
-      <a class="btn btn-primary btn-sm nav-cta" href="register.html#register">Book seat</a>
-      <button class="icon-btn nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="sheet">
-        <svg class="icon"><use href="#i-menu"/></svg>
-      </button>
-    </div>
-  </header>
-
-  <div class="sheet" id="sheet" hidden>
-    <nav class="sheet-panel" aria-label="Mobile">
-      <a href="index.html">Home</a>
-      <a href="register.html#about">About</a>
-      <a href="index.html#services">Services</a>
-      <a href="index.html#pricing">Pricing</a>
-      <a class="btn btn-primary btn-block" href="register.html#register">Book seat</a>
-    </nav>
-  </div>
-
-  <main id="top">
-    <!-- Page hero -->
-    <section class="hero">
-      <div class="hero-card">
-        <img class="hero-img" src="assets/img/space-meeting.jpg" alt="Warm meeting room with wooden slat walls and green chairs" fetchpriority="high">
-        <div class="hero-shade" aria-hidden="true"></div>
-        <div class="hero-copy">
-          <h1 class="hero-title"><span class="line"><span>Be first</span></span><span class="line"><span><span class="accent">through the door.</span></span></span></h1>
-          <p class="hero-lede">Malgu is a new co-working space in Tamale. Register your interest and get an early-member offer.</p>
-        </div>
+  <main class="join">
+    <!-- Pitch -->
+    <aside class="join-aside">
+      <img class="join-bg" src="assets/img/hero.jpg" alt="" fetchpriority="high">
+      <div class="join-shade" aria-hidden="true"></div>
+      <a class="brand" href="index.html" aria-label="Malgu Co-working Space home"><img src="assets/logo-white.svg" alt="Malgu Co-working Space" width="145" height="36"></a>
+      <div class="join-pitch">
+        <span class="eyebrow eyebrow-dark">Opening soon in Tamale</span>
+        <h1>Be first <span class="accent">through the door.</span></h1>
+        <ul class="join-perks">
+          <li><svg class="icon"><use href="#i-gift"/></svg>Early-member offer</li>
+          <li><svg class="icon"><use href="#i-tag"/></svg>First to hear our prices</li>
+          <li><svg class="icon"><use href="#i-spark"/></svg>Help shape the space</li>
+        </ul>
       </div>
-    </section>
+    </aside>
 
-    <!-- About -->
-    <section class="section" id="about">
-      <div class="wrap about">
-        <div class="about-media reveal">
-          <img src="assets/img/team.jpg" style="object-position: 50% 22%" alt="Young team reviewing work together on a laptop" loading="lazy">
-        </div>
-        <div class="about-copy reveal">
-          <span class="eyebrow">About Malgu</span>
-          <h2>A home for <span class="accent">Tamale's builders.</span></h2>
-          <p class="lede">Malgu is a community-centred workspace for entrepreneurs, freelancers and small businesses. It sits between a traditional office and the freedom of remote work.</p>
-          <p class="about-note">The name <b>Malgu</b> stands for development, community, innovation and empowerment. Malgu was founded by <b>Latifatu Mohammed</b>, who spent years in social entrepreneurship before starting it.</p>
-          <div class="values">
-            <div class="value"><span class="chip chip-soft"><svg class="icon"><use href="#i-target"/></svg></span><h3>Mission</h3><p>A collaborative space that nurtures creativity, productivity and growth.</p></div>
-            <div class="value"><span class="chip chip-soft"><svg class="icon"><use href="#i-eye"/></svg></span><h3>Vision</h3><p>A leading workspace hub, growing Tamale's entrepreneurial ecosystem.</p></div>
+    <!-- Survey -->
+    <section class="join-main" aria-label="Register your interest">
+      <a class="join-close" href="index.html" aria-label="Back to the Malgu website"><svg class="icon"><use href="#i-x"/></svg></a>
+
+      <form class="join-form" id="registerForm" novalidate>
+        <div class="progress" aria-hidden="true"><span id="progressFill"></span></div>
+        <p class="progress-text" id="progressText" aria-live="polite">Step 1 of 4</p>
+
+        <!-- 1 · You -->
+        <fieldset class="step" data-step="1">
+          <legend><h2>First, <span class="accent">who are you?</span></h2></legend>
+          <div class="opts opts-3">
+            <label class="opt"><input type="radio" name="category" value="Remote worker"><span><svg class="icon"><use href="#i-home"/></svg>Remote worker</span></label>
+            <label class="opt"><input type="radio" name="category" value="Freelancer"><span><svg class="icon"><use href="#i-laptop"/></svg>Freelancer</span></label>
+            <label class="opt"><input type="radio" name="category" value="Startup founder"><span><svg class="icon"><use href="#i-rocket"/></svg>Startup founder</span></label>
+            <label class="opt"><input type="radio" name="category" value="Student / researcher"><span><svg class="icon"><use href="#i-book"/></svg>Student</span></label>
+            <label class="opt"><input type="radio" name="category" value="Young professional"><span><svg class="icon"><use href="#i-brief"/></svg>Professional</span></label>
+            <label class="opt"><input type="radio" name="category" value="Other"><span><svg class="icon"><use href="#i-users"/></svg>Other</span></label>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Cards -->
-    <section class="section section-tight" aria-label="What Malgu offers">
-      <div class="wrap bento">
-        <a class="tile tile-sun reveal" href="index.html#services">
-          <span class="tag tag-dark">Desks</span>
-          <h3>From an hour<br>to a month.</h3>
-          <span class="round round-light"><svg class="icon"><use href="#i-arrow"/></svg></span>
-          <img src="assets/img/desk-focus.jpg" alt="Woman working at a desktop computer in a bright office" loading="lazy">
-        </a>
-        <a class="tile tile-lime reveal" href="#register">
-          <div class="cutout">
-            <img src="assets/img/community.jpg" alt="Four women laughing together on sofas in a lounge" loading="lazy">
-          </div>
-          <span class="tag tag-dark">Community</span>
-          <h3>Good people<br>down the hall.</h3>
-          <span class="round round-light"><svg class="icon"><use href="#i-arrow"/></svg></span>
-        </a>
-        <a class="tile tile-sun reveal" href="index.html#services">
-          <span class="tag tag-dark">Rooms</span>
-          <h3>Meet, train,<br>present.</h3>
-          <span class="round round-light"><svg class="icon"><use href="#i-arrow"/></svg></span>
-          <img src="assets/img/space-events.jpg" alt="Speaker presenting slides to a seated audience" loading="lazy">
-        </a>
-      </div>
-    </section>
-
-    <!-- Why register -->
-    <section class="wrap" id="why">
-      <div class="dark reveal">
-        <div class="dark-glow" aria-hidden="true"></div>
-        <header class="head head-left">
-          <span class="eyebrow eyebrow-dark">Why register now?</span>
-          <h2>Three steps.<br><span class="accent">One early-member offer.</span></h2>
-        </header>
-        <ol class="steps">
-          <li><b>1</b><h3>Register</h3><p>Tell us how you work. It takes a minute.</p></li>
-          <li><b>2</b><h3>We reach out</h3><p>We'll message you on WhatsApp.</p></li>
-          <li><b>3</b><h3>Get your offer</h3><p>Early members get an offer when we open.</p></li>
-        </ol>
-        <dl class="stats">
-          <div><dt>Per hour</dt><dd>GH₵30</dd></div>
-          <div><dt>Per day</dt><dd>GH₵50</dd></div>
-          <div><dt>Per month</dt><dd>GH₵950</dd></div>
-          <div><dt>Open</dt><dd>7 days</dd></div>
-        </dl>
-      </div>
-    </section>
-
-    <!-- Register -->
-    <section class="section" id="register">
-      <div class="wrap">
-        <div class="visit form-first reveal">
-          <form class="visit-form" id="registerForm" novalidate>
-            <span class="eyebrow">Register your interest</span>
-            <h2>Save your <span class="accent">seat.</span></h2>
-            <p class="form-note">Takes a minute. Sends to us on WhatsApp.</p>
-
-            <label class="field"><span>Full name</span><input name="name" autocomplete="name" required></label>
-            <div class="row">
-              <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email"></label>
-              <label class="field"><span>Phone / WhatsApp</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel"></label>
-            </div>
-
-            <label class="field"><span>I am a…</span>
-              <select name="category">
-                <option value="" selected disabled>Choose one</option>
-                <option>Remote worker</option>
-                <option>Freelancer</option>
-                <option>Startup founder</option>
-                <option>Student / researcher</option>
-                <option>Other professional</option>
-              </select>
-            </label>
-
-            <fieldset class="group">
-              <legend>How often would you come?</legend>
-              <div class="seg">
-                <label><input type="radio" name="frequency" value="Hourly"><span>Hourly</span></label>
-                <label><input type="radio" name="frequency" value="Daily"><span>Daily</span></label>
-                <label><input type="radio" name="frequency" value="Weekly" checked><span>Weekly</span></label>
-                <label><input type="radio" name="frequency" value="Monthly"><span>Monthly</span></label>
-              </div>
-            </fieldset>
-
-            <fieldset class="group">
-              <legend>Package of interest</legend>
-              <div class="seg">
-                <label><input type="radio" name="package" value="Hourly"><span>Hourly</span></label>
-                <label><input type="radio" name="package" value="Daily"><span>Daily</span></label>
-                <label><input type="radio" name="package" value="Monthly" checked><span>Monthly</span></label>
-                <label><input type="radio" name="package" value="Meeting room"><span>Room</span></label>
-              </div>
-            </fieldset>
-
-            <fieldset class="group">
-              <legend>Your biggest working challenge</legend>
-              <div class="chips">
-                <label><input type="radio" name="challenge" value="Unreliable internet"><span>Unreliable internet</span></label>
-                <label><input type="radio" name="challenge" value="Unreliable electricity"><span>Unreliable electricity</span></label>
-                <label><input type="radio" name="challenge" value="Noise / distractions"><span>Noise / distractions</span></label>
-                <label><input type="radio" name="challenge" value="No affordable workspace"><span>No affordable workspace</span></label>
-                <label><input type="radio" name="challenge" value="Limited networking"><span>Limited networking</span></label>
-              </div>
-            </fieldset>
-
-            <label class="check"><input type="checkbox" name="consent" value="Yes"><span>Send me Malgu updates and news.</span></label>
-
-            <p class="form-error" id="formError" role="alert" hidden></p>
-            <button class="btn btn-primary btn-block" type="submit"><svg class="icon"><use href="#i-chat"/></svg>Send on WhatsApp</button>
-          </form>
-          <div class="visit-media">
-            <img src="assets/img/visit.jpg" alt="Colleagues chatting in a bright café-style workspace" loading="lazy">
-            <div class="glass-card">
-              <p><svg class="icon"><use href="#i-pin"/></svg>Tamale, Northern Region, Ghana</p>
-              <p><svg class="icon"><use href="#i-clock"/></svg>Mon–Sun · 8am – 8pm</p>
-              <p><svg class="icon"><use href="#i-phone"/></svg><a href="tel:+233543212835">054 321 2835</a></p>
-              <p><svg class="icon"><use href="#i-mail"/></svg><a href="mailto:malgucoworkingspace@gmail.com">malgucoworkingspace@gmail.com</a></p>
+          <div class="q">
+            <p class="q-label" id="qFreq">How often would you come?</p>
+            <div class="chips" role="radiogroup" aria-labelledby="qFreq">
+              <label><input type="radio" name="frequency" value="A few times a month"><span>A few times a month</span></label>
+              <label><input type="radio" name="frequency" value="Once a week"><span>Once a week</span></label>
+              <label><input type="radio" name="frequency" value="A few days a week"><span>A few days a week</span></label>
+              <label><input type="radio" name="frequency" value="Every weekday"><span>Every weekday</span></label>
             </div>
           </div>
+        </fieldset>
+
+        <!-- 2 · Needs -->
+        <fieldset class="step" data-step="2" hidden>
+          <legend><h2>What do <span class="accent">you need?</span></h2></legend>
+          <div class="q">
+            <p class="q-label" id="qSpace">Spaces you'd use <small>Pick any</small></p>
+            <div class="opts opts-4" role="group" aria-labelledby="qSpace">
+              <label class="opt"><input type="checkbox" name="space" value="Desk"><span><svg class="icon"><use href="#i-desk"/></svg>Desk</span></label>
+              <label class="opt"><input type="checkbox" name="space" value="Private office"><span><svg class="icon"><use href="#i-door"/></svg>Private office</span></label>
+              <label class="opt"><input type="checkbox" name="space" value="Meeting room"><span><svg class="icon"><use href="#i-screen"/></svg>Meeting room</span></label>
+              <label class="opt"><input type="checkbox" name="space" value="Event space"><span><svg class="icon"><use href="#i-spark"/></svg>Event space</span></label>
+            </div>
+          </div>
+          <div class="q">
+            <p class="q-label" id="qMust">Must-haves <small>Pick any</small></p>
+            <div class="chips" role="group" aria-labelledby="qMust">
+              <label><input type="checkbox" name="musthave" value="Reliable internet"><span>Reliable internet</span></label>
+              <label><input type="checkbox" name="musthave" value="Backup power"><span>Backup power</span></label>
+              <label><input type="checkbox" name="musthave" value="Cooling"><span>Cooling</span></label>
+              <label><input type="checkbox" name="musthave" value="Quiet space"><span>Quiet space</span></label>
+              <label><input type="checkbox" name="musthave" value="Coffee &amp; tea"><span>Coffee &amp; tea</span></label>
+              <label><input type="checkbox" name="musthave" value="Printing"><span>Printing</span></label>
+              <label><input type="checkbox" name="musthave" value="Community events"><span>Community events</span></label>
+              <label><input type="checkbox" name="musthave" value="Accountability buddies"><span>Accountability buddies</span></label>
+            </div>
+          </div>
+          <div class="q">
+            <p class="q-label" id="qPain">Your biggest working challenge</p>
+            <div class="chips" role="radiogroup" aria-labelledby="qPain">
+              <label><input type="radio" name="challenge" value="Unreliable internet"><span>Unreliable internet</span></label>
+              <label><input type="radio" name="challenge" value="Unreliable electricity"><span>Power cuts</span></label>
+              <label><input type="radio" name="challenge" value="Noise / distractions"><span>Noise</span></label>
+              <label><input type="radio" name="challenge" value="Heat"><span>Heat</span></label>
+              <label><input type="radio" name="challenge" value="No affordable workspace"><span>No affordable workspace</span></label>
+              <label><input type="radio" name="challenge" value="Limited networking"><span>Limited networking</span></label>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- 3 · Plans -->
+        <fieldset class="step" data-step="3" hidden>
+          <legend><h2>Let's talk <span class="accent">plans.</span></h2></legend>
+          <div class="q">
+            <p class="q-label" id="qPlan">Which plan suits you?</p>
+            <div class="seg" role="radiogroup" aria-labelledby="qPlan">
+              <label><input type="radio" name="package" value="Hourly"><span>Hourly</span></label>
+              <label><input type="radio" name="package" value="Daily"><span>Daily</span></label>
+              <label><input type="radio" name="package" value="Monthly"><span>Monthly</span></label>
+              <label><input type="radio" name="package" value="Meeting room"><span>Room</span></label>
+            </div>
+          </div>
+          <div class="q">
+            <p class="q-label" id="qBudget">A fair price for a full day?</p>
+            <div class="chips" role="radiogroup" aria-labelledby="qBudget">
+              <label><input type="radio" name="budget" value="Under GH₵30"><span>Under GH₵30</span></label>
+              <label><input type="radio" name="budget" value="GH₵30–50"><span>GH₵30–50</span></label>
+              <label><input type="radio" name="budget" value="GH₵50–80"><span>GH₵50–80</span></label>
+              <label><input type="radio" name="budget" value="Over GH₵80"><span>Over GH₵80</span></label>
+            </div>
+          </div>
+          <div class="q">
+            <p class="q-label" id="qStart">When would you start?</p>
+            <div class="chips" role="radiogroup" aria-labelledby="qStart">
+              <label><input type="radio" name="start" value="As soon as you open"><span>As soon as you open</span></label>
+              <label><input type="radio" name="start" value="Within 3 months"><span>Within 3 months</span></label>
+              <label><input type="radio" name="start" value="Just exploring"><span>Just exploring</span></label>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- 4 · Contact -->
+        <fieldset class="step" data-step="4" hidden>
+          <legend><h2>Where should we send <span class="accent">your offer?</span></h2></legend>
+          <label class="field"><span>Full name</span><input name="name" autocomplete="name" required></label>
+          <label class="field"><span>WhatsApp number</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="054 000 0000"></label>
+          <label class="field"><span>Email <small>Optional</small></span><input name="email" type="email" autocomplete="email"></label>
+          <label class="check"><input type="checkbox" name="consent" value="Yes"><span>Send me Malgu news and offers.</span></label>
+          <!-- Spam trap: hidden from people, bots fill it in -->
+          <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+        </fieldset>
+
+        <p class="form-error" id="formError" role="alert" hidden></p>
+        <div class="join-actions">
+          <button class="btn btn-secondary" type="button" id="formBack" hidden><svg class="icon"><use href="#i-right"/></svg><span class="sr">Back</span></button>
+          <button class="btn btn-primary" type="submit" id="formSubmit"><span>Continue</span><svg class="icon"><use href="#i-right"/></svg></button>
+        </div>
+      </form>
+
+      <div class="join-done" id="formDone" tabindex="-1" hidden>
+        <span class="form-done-icon"><svg class="icon"><use href="#i-check"/></svg></span>
+        <h2>You're <span class="accent">in.</span></h2>
+        <p>We'll message you on WhatsApp with your early-member offer before we open.</p>
+        <div class="join-done-actions">
+          <a class="btn btn-primary" id="shareLink" href="#" target="_blank" rel="noopener"><svg class="icon"><use href="#i-chat"/></svg>Tell a friend</a>
+          <a class="btn btn-secondary" href="index.html">Explore Malgu</a>
         </div>
       </div>
     </section>
   </main>
-
-  <footer class="footer">
-    <div class="wrap footer-cta reveal">
-      <h2>Turn potential <span class="accent">into impact.</span></h2>
-      <a class="btn btn-primary" href="#register">Register now <svg class="icon"><use href="#i-right"/></svg></a>
-    </div>
-    <div class="wrap footer-inner">
-      <div class="footer-brand">
-        <a class="brand" href="index.html"><img src="assets/logo-white.svg" alt="Malgu Co-working Space" width="177" height="44"></a>
-        <a class="footer-mail" href="mailto:malgucoworkingspace@gmail.com">malgucoworkingspace@gmail.com</a>
-      </div>
-      <nav class="footer-links" aria-label="Footer">
-        <a href="index.html">Home</a>
-        <a href="register.html#about">About</a>
-        <a href="index.html#services">Services</a>
-        <a href="index.html#pricing">Pricing</a>
-        <a href="index.html#faq">FAQ</a>
-        <a href="index.html#location">Location</a>
-      </nav>
-      <div class="social">
-        <!-- TODO: replace # with the real profile links -->
-        <a class="icon-btn" href="#" aria-label="Facebook"><svg class="icon"><use href="#i-fb"/></svg></a>
-        <a class="icon-btn" href="#" aria-label="Instagram"><svg class="icon"><use href="#i-ig"/></svg></a>
-        <a class="icon-btn" href="#" aria-label="LinkedIn"><svg class="icon"><use href="#i-in"/></svg></a>
-        <a class="icon-btn" href="https://wa.me/233543212835" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="icon"><use href="#i-chat"/></svg></a>
-      </div>
-    </div>
-    <div class="wrap footer-base">
-      <small>© <span id="year">2026</span> Malgu Co-working Space · Tamale</small>
-      <small>Work happy. Dream big.</small>
-    </div>
-  </footer>
-
-  <a class="wa-float" href="https://wa.me/233543212835" target="_blank" rel="noopener" aria-label="Chat with Malgu on WhatsApp"><svg class="icon"><use href="#i-chat"/></svg></a>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
