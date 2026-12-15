@@ -396,6 +396,23 @@ h3 { font-size: 21px; line-height: 1.2; font-weight: 600; letter-spacing: -.025e
 .join-form .field input { background: var(--surface); box-shadow: var(--shadow); }
 .join-form .field input:focus { box-shadow: 0 0 0 4px rgba(8,87,119,.12); }
 .join-form .seg { background: rgba(2,28,42,.07); }
+/* Make every answer read as something to tap: an outline, a lift, and a radio/checkbox mark that fills on select */
+.q-label { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.hint { display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: 99px; background: var(--tint); color: var(--tint-ink); font-size: 12px; font-weight: 600; letter-spacing: 0; }
+.opt span { position: relative; box-shadow: var(--shadow), inset 0 0 0 1.5px var(--line); }
+.opt span::after { content: ""; position: absolute; top: 14px; right: 14px; width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--ink-4); transition: background .2s, box-shadow .2s, transform .3s var(--ease); }
+.opt input[type="checkbox"] + span::after { border-radius: 7px; }
+.opt span:hover::after { box-shadow: inset 0 0 0 2px var(--lime); }
+.opt input:checked + span::after { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23021c2a' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7'/%3E%3C/svg%3E") center / 70% no-repeat, var(--grad-lime); box-shadow: none; transform: scale(1.08); }
+.opt span:active { transform: scale(.97); }
+.join-form .chips span { gap: 8px; padding: 0 16px 0 12px; box-shadow: var(--shadow), inset 0 0 0 1.5px var(--line); }
+.join-form .chips span::before { content: ""; flex: none; width: 16px; height: 16px; border-radius: 50%; box-shadow: inset 0 0 0 1.8px var(--ink-4); transition: background .2s, box-shadow .2s; }
+.join-form .chips input[type="checkbox"] + span::before { border-radius: 5px; }
+.join-form .chips span:hover::before { box-shadow: inset 0 0 0 1.8px var(--lime); }
+.join-form .chips input:checked + span::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23021c2a' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7'/%3E%3C/svg%3E") center / 70% no-repeat, var(--grad-lime); box-shadow: none; }
+.join-form .chips span:active { transform: scale(.96); }
+.join-form .seg span:hover { color: var(--ink); background: rgba(255,255,255,.7); }
+.join-form .seg input:checked + span { background: var(--forest-950); color: #fff; }
 .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .join-actions { display: flex; gap: 10px; margin-top: 6px; }

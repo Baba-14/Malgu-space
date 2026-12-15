@@ -92,7 +92,9 @@
         <!-- 1 · You -->
         <fieldset class="step" data-step="1">
           <legend><h2>First, <span class="accent">who are you?</span></h2></legend>
-          <div class="opts opts-3">
+          <div class="q">
+          <p class="q-label" id="qWho">I am a… <span class="hint">Tap one</span></p>
+          <div class="opts opts-3" role="radiogroup" aria-labelledby="qWho">
             <label class="opt"><input type="radio" name="category" value="Remote worker"><span><svg class="icon"><use href="#i-home"/></svg>Remote worker</span></label>
             <label class="opt"><input type="radio" name="category" value="Freelancer"><span><svg class="icon"><use href="#i-laptop"/></svg>Freelancer</span></label>
             <label class="opt"><input type="radio" name="category" value="Startup founder"><span><svg class="icon"><use href="#i-rocket"/></svg>Startup founder</span></label>
@@ -100,8 +102,9 @@
             <label class="opt"><input type="radio" name="category" value="Young professional"><span><svg class="icon"><use href="#i-brief"/></svg>Professional</span></label>
             <label class="opt"><input type="radio" name="category" value="Other"><span><svg class="icon"><use href="#i-users"/></svg>Other</span></label>
           </div>
+          </div>
           <div class="q">
-            <p class="q-label" id="qFreq">How often would you come?</p>
+            <p class="q-label" id="qFreq">How often would you come? <span class="hint">Tap one</span></p>
             <div class="chips" role="radiogroup" aria-labelledby="qFreq">
               <label><input type="radio" name="frequency" value="A few times a month"><span>A few times a month</span></label>
               <label><input type="radio" name="frequency" value="Once a week"><span>Once a week</span></label>
@@ -115,7 +118,7 @@
         <fieldset class="step" data-step="2" hidden>
           <legend><h2>What do <span class="accent">you need?</span></h2></legend>
           <div class="q">
-            <p class="q-label" id="qSpace">Spaces you'd use <small>Pick any</small></p>
+            <p class="q-label" id="qSpace">Spaces you'd use <span class="hint">Tap all that apply</span></p>
             <div class="opts opts-4" role="group" aria-labelledby="qSpace">
               <label class="opt"><input type="checkbox" name="space" value="Desk"><span><svg class="icon"><use href="#i-desk"/></svg>Desk</span></label>
               <label class="opt"><input type="checkbox" name="space" value="Private office"><span><svg class="icon"><use href="#i-door"/></svg>Private office</span></label>
@@ -124,7 +127,7 @@
             </div>
           </div>
           <div class="q">
-            <p class="q-label" id="qMust">Must-haves <small>Pick any</small></p>
+            <p class="q-label" id="qMust">Must-haves <span class="hint">Tap all that apply</span></p>
             <div class="chips" role="group" aria-labelledby="qMust">
               <label><input type="checkbox" name="musthave" value="Reliable internet"><span>Reliable internet</span></label>
               <label><input type="checkbox" name="musthave" value="Backup power"><span>Backup power</span></label>
@@ -137,7 +140,7 @@
             </div>
           </div>
           <div class="q">
-            <p class="q-label" id="qPain">Your biggest working challenge</p>
+            <p class="q-label" id="qPain">Your biggest working challenge <span class="hint">Tap one</span></p>
             <div class="chips" role="radiogroup" aria-labelledby="qPain">
               <label><input type="radio" name="challenge" value="Unreliable internet"><span>Unreliable internet</span></label>
               <label><input type="radio" name="challenge" value="Unreliable electricity"><span>Power cuts</span></label>
@@ -153,7 +156,7 @@
         <fieldset class="step" data-step="3" hidden>
           <legend><h2>Let's talk <span class="accent">plans.</span></h2></legend>
           <div class="q">
-            <p class="q-label" id="qPlan">Which plan suits you?</p>
+            <p class="q-label" id="qPlan">Which plan suits you? <span class="hint">Tap one</span></p>
             <div class="seg" role="radiogroup" aria-labelledby="qPlan">
               <label><input type="radio" name="package" value="Hourly"><span>Hourly</span></label>
               <label><input type="radio" name="package" value="Daily"><span>Daily</span></label>
@@ -162,7 +165,7 @@
             </div>
           </div>
           <div class="q">
-            <p class="q-label" id="qBudget">A fair price for a full day?</p>
+            <p class="q-label" id="qBudget">A fair price for a full day? <span class="hint">Tap one</span></p>
             <div class="chips" role="radiogroup" aria-labelledby="qBudget">
               <label><input type="radio" name="budget" value="Under GH₵30"><span>Under GH₵30</span></label>
               <label><input type="radio" name="budget" value="GH₵30–50"><span>GH₵30–50</span></label>
@@ -171,7 +174,7 @@
             </div>
           </div>
           <div class="q">
-            <p class="q-label" id="qStart">When would you start?</p>
+            <p class="q-label" id="qStart">When would you start? <span class="hint">Tap one</span></p>
             <div class="chips" role="radiogroup" aria-labelledby="qStart">
               <label><input type="radio" name="start" value="As soon as you open"><span>As soon as you open</span></label>
               <label><input type="radio" name="start" value="Within 3 months"><span>Within 3 months</span></label>
